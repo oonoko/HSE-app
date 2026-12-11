@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { useApp } from '@/lib/context'
 import Icon from '@/components/ui/Icon'
 import BusRoad from '@/components/ui/BusRoad'
+import RiskBanner from '@/components/ui/RiskBanner'
 import CountUp from '@/components/ui/CountUp'
 import type { DailyQuiz, QuizAttempt } from '@/types'
 import { mongoliaDate } from '@/lib/date'
@@ -58,6 +59,8 @@ export default function TodayPage() {
         <div><span className="eyebrow">ӨНӨӨДӨР</span><h1>Сайн байна уу, {isGuest(user) ? user.name.split(' ').slice(-1)[0] : user.name.split(' ')[0]}</h1><p>Өнөөдрийн мэдлэг шалгах асуумж</p></div>
         <div className="date-chip"><Icon name="calendar" size={18} /><span>{new Intl.DateTimeFormat('mn-MN', { month: 'short', day: 'numeric' }).format(new Date())}</span></div>
       </section>
+
+      <RiskBanner />
 
       <section className="card bus-banner"><BusRoad caption="Аюулгүй зам · Аюулгүй аялал" /></section>
 

@@ -1,12 +1,18 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 import { useApp } from '@/lib/context'
 import Icon from '@/components/ui/Icon'
 import BusRoad from '@/components/ui/BusRoad'
 import type { User } from '@/types'
+
+const LAST_SAP_KEY = 'hse_last_sap'
+
+function rememberSap(value: string | null) {
+  try { if (value) localStorage.setItem(LAST_SAP_KEY, value); else localStorage.removeItem(LAST_SAP_KEY) } catch {}
+}
 
 export default function LoginPage() {
   const { login, lang } = useApp()
@@ -21,6 +27,10 @@ export default function LoginPage() {
   const [guestForm, setGuestForm] = useState(false)
   const [lastName, setLastName] = useState('')
   const [firstName, setFirstName] = useState('')
+
+  useEffect(() => {
+    try { const saved = localStorage.getItem(LAST_SAP_KEY); if (saved && /^\d+$/.test(saved)) setSapId(saved) } catch {}
+  }, [])
 
   async function lookupUser(e: React.FormEvent) {
     e.preventDefault()
@@ -67,6 +77,7 @@ export default function LoginPage() {
   }
 
   function finishLogin(user: User) {
+    rememberSap(user.sap_id)
     login(user)
     router.push(user.role === 'admin' ? '/admin/quizzes' : '/')
   }
@@ -83,6 +94,7 @@ export default function LoginPage() {
   }
 
   function reset() {
+    rememberSap(null)
     setPendingUser(null); setPinStep(false); setPin(''); setSapId(''); setError('')
     setNotFound(false); setGuestForm(false); setLastName(''); setFirstName('')
   }
